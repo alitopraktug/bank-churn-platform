@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: customer_features
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: recency_days
+        data_tests: [not_null]
+  - name: churn_labels
+    columns:
+      - name: churned
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+  - name: training_set
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]

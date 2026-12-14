@@ -1,0 +1,17 @@
+name: bank_churn
+version: "1.0"
+profile: bank_churn
+model-paths: ["models"]
+vars:
+  cutoff_date: "2026-10-01"   # observation window ends here (exclusive)
+  label_end_date: "2027-01-01" # churn label window: 3 months after cutoff
+models:
+  bank_churn:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+flags:
+  send_anonymous_usage_stats: false

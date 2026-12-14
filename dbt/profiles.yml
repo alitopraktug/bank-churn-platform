@@ -1,0 +1,7 @@
+bank_churn:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BCP_DATA', '../data') }}/warehouse.duckdb"
+      threads: 4

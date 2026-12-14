@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      DO_NOT_TRACK: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt pytest httpx ruff
+      - name: Lint
+        run: ruff check src api app tests dags
+      - name: Tests (runs the full pipeline on a small dataset)
+        run: PYTHONPATH=src:. pytest -q
+      - name: Full pipeline + drift check
+        run: make all kb
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t bank-churn-platform .

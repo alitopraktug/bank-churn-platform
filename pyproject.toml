@@ -1,0 +1,23 @@
+[project]
+name = "bcp"
+version = "0.1.0"
+description = "Bank churn & risk platform: lakehouse pipeline, ML, MLOps and GenAI"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0", "pyarrow", "duckdb>=1.0", "dbt-duckdb",
+  "scikit-learn", "xgboost", "mlflow", "joblib",
+  "fastapi", "uvicorn", "pydantic>=2",
+  "anthropic", "streamlit",
+]
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

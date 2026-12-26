@@ -1,5 +1,7 @@
 # Bank Churn & Retention Platform
 
+[![CI](https://github.com/alitopraktug/bank-churn-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/alitopraktug/bank-churn-platform/actions/workflows/ci.yml)
+
 End-to-end **data + AI platform** for a retail bank: transaction-level data goes in, a monitored
 churn model, a scoring API and GenAI assistants come out. Built to mirror a real analytics
 consulting engagement (banking / telco / retail) and to run **on-prem** (Docker, DuckDB, no
@@ -93,3 +95,7 @@ app/            Streamlit UI
 docs/kb/        documents indexed for RAG
 tests/          unit + end-to-end tests
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
